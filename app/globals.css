@@ -1,1 +1,150 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Only what Tailwind can't express: noise, masks, glitch pseudo-elements, boot. */
+
+@layer base {
+  html {
+    @apply bg-void text-silver antialiased;
+    color-scheme: dark;
+  }
+  body {
+    @apply overflow-x-clip font-mono text-sm leading-relaxed;
+    background:
+      radial-gradient(120% 60% at 80% 0%, #10121a 0%, transparent 60%),
+      radial-gradient(90% 50% at 0% 55%, #0e0d12 0%, transparent 65%),
+      linear-gradient(#050505, #0a0a0a 50%, #050505);
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-signal;
+  }
+  ::selection {
+    @apply bg-bone text-void;
+  }
+}
+
+/* ---------- ambient overlays ---------- */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.scanlines {
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+}
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+.halftone {
+  background-image: radial-gradient(rgb(237 237 237 / 0.5) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  mask-image: radial-gradient(closest-side, #000, transparent);
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 2%); }
+  40% { transform: translate(3%, -3%); }
+  60% { transform: translate(-2%, -4%); }
+  80% { transform: translate(4%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+@media (pointer: fine) {
+  html:not([data-effects="reduced"]) .grain-live {
+    animation: grain-shift 0.9s steps(5) infinite;
+  }
+}
+
+/* ---------- glitch text ---------- */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.glitch::before { color: #27e3ff; }
+.glitch::after { color: #ff3dcb; }
+html:not([data-effects="reduced"]) .glitch.glitching::before,
+html:not([data-effects="reduced"]) .glitch:hover::before {
+  opacity: 0.85;
+  animation: glitch-a 0.45s steps(1) both;
+}
+html:not([data-effects="reduced"]) .glitch.glitching::after,
+html:not([data-effects="reduced"]) .glitch:hover::after {
+  opacity: 0.85;
+  animation: glitch-b 0.45s steps(1) both;
+}
+@keyframes glitch-a {
+  0%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 0; }
+  33% { transform: translate(-6px, 1px); clip-path: inset(12% 0 55% 0); opacity: 0.85; }
+  66% { transform: translate(4px, -1px); clip-path: inset(60% 0 8% 0); opacity: 0.85; }
+}
+@keyframes glitch-b {
+  0%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 0; }
+  33% { transform: translate(6px, -1px); clip-path: inset(58% 0 14% 0); opacity: 0.85; }
+  66% { transform: translate(-4px, 1px); clip-path: inset(8% 0 66% 0); opacity: 0.85; }
+}
+html:not([data-effects="reduced"]) .glitching .slice-band {
+  animation: band-jolt 0.45s steps(1);
+}
+@keyframes band-jolt {
+  33% { transform: translateX(-0.12em); color: #27e3ff; }
+  66% { transform: translateX(0.07em); color: #ff3dcb; }
+}
+
+/* ---------- portrait ---------- */
+.portrait-cyan { filter: grayscale(1) sepia(1) saturate(7) hue-rotate(140deg); }
+.portrait-magenta { filter: grayscale(1) sepia(1) saturate(7) hue-rotate(270deg); }
+html:not([data-effects="reduced"]) .portrait:is(:hover, .glitching) .portrait-cyan {
+  animation: glitch-a 0.45s steps(1) both;
+}
+html:not([data-effects="reduced"]) .portrait:is(:hover, .glitching) .portrait-magenta {
+  animation: glitch-b 0.45s steps(1) both;
+}
+.portrait-dots {
+  background-image: radial-gradient(rgb(0 0 0 / 0.4) 0.8px, transparent 1.3px);
+  background-size: 4px 4px;
+  /* clear around the face, full print texture towards the edges */
+  mask-image: radial-gradient(ellipse 45% 40% at 40% 34%, transparent 35%, #000 100%);
+}
+
+.outline-type {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(191 195 201 / 0.35);
+}
+
+/* ---------- slice-mask reveal ---------- */
+.reveal[data-in="false"] { opacity: 0; }
+html[data-effects="full"] .reveal[data-in="true"] {
+  --band: linear-gradient(#000, #000);
+  mask-image: var(--band), var(--band), var(--band), var(--band), var(--band);
+  mask-repeat: no-repeat;
+  mask-position: 0 0, 100% 25%, 0 50%, 100% 75%, 0 100%;
+  animation: slice-in 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes slice-in {
+  0% { mask-size: 0% 20.5%, 0% 20.5%, 0% 20.5%, 0% 20.5%, 0% 20.5%; }
+  50% { mask-size: 90% 20.5%, 40% 20.5%, 70% 20.5%, 30% 20.5%, 60% 20.5%; }
+  100% { mask-size: 100% 20.5%, 100% 20.5%, 100% 20.5%, 100% 20.5%, 100% 20.5%; }
+}
+html[data-effects="reduced"] .reveal[data-in="true"] { animation: fade-in 0.5s ease both; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ---------- boot sequence ---------- */
+html:not(.js) .boot,
+html[data-boot="done"] .boot { display: none; }
+/* Failsafe: never covers the page for more than 2s, even if JS stalls. */
+.boot { animation: boot-hide 0s linear 1.95s forwards; }
+@keyframes boot-hide { to { visibility: hidden; } }
+
+/* ---------- custom cursor ---------- */
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+html.has-cursor dialog,
+html.has-cursor dialog * { cursor: auto !important; }

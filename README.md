@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio — "Digital Ghost / Chrome Static"
 
-## Getting Started
+Single-page portfolio built with Next.js (App Router, JavaScript), Tailwind CSS v3, Lenis and lucide-react.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit content
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+All text, links, projects and skills are in `data/portfolio.js`.
+Colours, fonts, type sizes and animations are in `tailwind.config.js`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Files to add
 
-## Learn More
+| What | Where |
+| --- | --- |
+| Resume | `public/resume.pdf` (the **Download resume** button 404s until it exists) |
+| Portrait | `public/me.jpg`; adjust `about.portrait.position` if you change it |
+| Project screenshots (2:1) | `public/`, set `image` for each project |
+| Hover images (2:1) | `public/`, set `wireframe` for each project |
+| Live links | `href` in `projects.items` (`"#"` shows "coming soon") |
 
-To learn more about Next.js, take a look at the following resources:
+Current screenshots: `KE1/KE2`, `DX1/DX2`, `SW1/SW2`, `KW1/KW2` (`.png`; 1 is shown, 2 appears on hover).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The portrait is shown in black and white. Adjust the skill callouts with `about.nodes` (x/y are percentages).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy to Vercel
 
-## Deploy on Vercel
+1. Push the repository to GitHub.
+2. On vercel.com choose **Add New → Project** and import it.
+3. If the app is in a subfolder of the repository, set **Root Directory** to `portfolio`.
+4. Deploy. No environment variables are required.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+With a custom domain, set `NEXT_PUBLIC_SITE_URL=https://your-domain` so Open Graph and canonical URLs use it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Or from this folder: `npx vercel`.
+
+## Effects
+
+Visitors with "reduce motion" enabled, or who tick **Reduce effects**, get plain fades: no boot screen,
+glitch, parallax, smooth scroll or custom cursor. Touch devices drop the cursor, parallax, tilt and
+smooth scroll.
