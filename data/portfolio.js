@@ -60,7 +60,7 @@ export const about = {
     { label: "STRIPE / DOCKER", x: 95, y: 58, toX: 50, toY: 69 },
   ],
   stats: [
-    { value: "03", label: "PRODUCTS SHIPPED" },
+    { value: "05", label: "PRODUCTS SHIPPED" },
     { value: "02", label: "REMOTE ROLES" },
     { value: "3.41", label: "GPA" },
     { value: "2026", label: "GRADUATE" },
@@ -68,7 +68,7 @@ export const about = {
   timeline: [
     {
       period: "NOV 2026 — PRESENT",
-      title: "Supporting Technical Developer Intern",
+      title: "Supporting Technical Developer",
       org: "Devoric",
       detail: "Supporting the team under senior guidance: building and maintaining software, debugging, testing, API integrations and technical documentation.",
     },
